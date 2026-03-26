@@ -2,17 +2,20 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+// Student's id and the bridge where they will go
 typedef struct{
     int id;
     Bridge *bridge;
 } StudentArgs;
 
+
+// Student
 void *student(void *arg){
     StudentArgs *args = (StudentArgs *)arg;
     int id = args->id;
     Bridge *bridge = args->bridge;
 
-    // Randomly decide direction: 0 for right, 1 for left
+    // Random 0 for right, 1 for left
     int dir = rand() % 2;
 
     double wait_time;

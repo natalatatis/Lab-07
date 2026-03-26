@@ -13,9 +13,9 @@
 typedef struct{
     int on_bridge; // Number of students currently on the bridge
     int direction; // Current direction of the bridge 
-    int waiting[2];
+    int waiting[2]; // How many students are waiting to go right or left
 
-    pthread_mutex_t lock;
+    pthread_mutex_t lock; 
     pthread_cond_t cond[2];
 } Bridge;
 
